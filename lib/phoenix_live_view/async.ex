@@ -365,8 +365,8 @@ defmodule Phoenix.LiveView.Async do
     case result do
       {:ok, {:ok, assigns}} when is_map(assigns) ->
         new_assigns =
-          for {key, val} <- assigns do
-            {key, AsyncResult.ok(get_current_async!(socket, key), val)}
+          for key <- keys do
+            {key, AsyncResult.ok(get_current_async!(socket, key), Map.fetch!(assigns, key))}
           end
 
         Phoenix.Component.assign(socket, new_assigns)
