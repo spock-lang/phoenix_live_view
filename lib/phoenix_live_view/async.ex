@@ -302,7 +302,8 @@ defmodule Phoenix.LiveView.Async do
   def cancel_async(%Socket{} = socket, %AsyncResult{} = result, reason) do
     case result do
       %AsyncResult{loading: keys} when is_list(keys) ->
-        new_assigns = for key <- keys, do: {key, AsyncResult.failed(result, {:exit, reason})}
+        new_assigns =
+          for key <- keys, do: {key, AsyncResult.failed(get_current_async!(socket, key), {:exit, reason})}
 
         socket
         |> Phoenix.Component.assign(new_assigns)
