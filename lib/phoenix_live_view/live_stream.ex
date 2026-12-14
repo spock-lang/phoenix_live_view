@@ -94,7 +94,7 @@ defmodule Phoenix.LiveView.LiveStream do
   def annotate_comprehension(comprehension, _collection), do: comprehension
 
   defimpl Enumerable, for: LiveStream do
-    def count(%LiveStream{inserts: inserts}), do: {:ok, length(inserts)}
+    def count(%LiveStream{inserts: inserts}), do: {:ok, length(uniq_inserts(inserts, [], %{}))}
 
     def member?(%LiveStream{}, _item), do: raise(RuntimeError, "not implemented")
 
